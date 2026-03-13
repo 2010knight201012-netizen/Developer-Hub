@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVTOOLBOX PRO - Professional Developer Utilities</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- External Libraries (CDNs as requested) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.9/beautifier.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.9/beautify-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.9/beautify-html.min.js"></script>
+
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & THEMING
+           ========================================================================== */
+        :root {
+            /* Light Theme Variables */
+            --bg-body: #f8fafc;
+            --bg-sidebar: #ffffff;
+            --bg-card: #ffffff;
+            --bg-input: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-glow: rgba(59, 130, 246, 0.4);
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark {
+            /* Dark Theme Variables (SaaS Default) */
+            --bg-body: #09090b;
+            --bg-sidebar: #18181b;
+            --bg-card: #121214;
+            --bg-input: #27272a;
+            --text-main: #fafafa;
+            --text-muted: #a1a1aa;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --secondary: #a855f7;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #27272a;
+            --glass-bg: rgba(24, 24, 27, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+        }
+
+        /* ==========================================================================
+           2. RESET & GLOBAL STYLES
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button, input, textarea, select {
+            font-family: inherit;
+            outline: none;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-body); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 { font-weight: 600; line-height: 1.2; color: var(--text-main); }
+        p { color: var(--text-muted); }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+            font-family: var(--font-mono);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px -3px var(--primary-glow);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -3px var(--primary-glow);
+            filter: brightness(1.1);
+        }
+        .btn-secondary {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .btn-secondary:hover {
+            background-color: var(--border);
+            transform: translateY(-1px);
+        }
+        .btn-icon {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            background: transparent;
+            color: var(--text-muted);
+        }
+        .btn-icon:hover {
+            background-color: var(--bg-input);
+            color: var(--text-main);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+        .glass-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border);
+        }
+
+        /* Utilities */
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-4 { gap: 1rem; }
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-4 { margin-top: 1rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .w-full { width: 100%; }
+
+        /* ==========================================================================
+           3. AUTHENTICATION SCREENS
+           ========================================================================== */
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 0%, var(--bg-sidebar), var(--bg-body) 70%);
+            padding: 1rem;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--primary), transparent 30%);
+            animation: rotate 10s linear infinite;
+            opacity: 0.1;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+        .auth-card > * { position: relative; z-index: 1; }
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .auth-logo i { color: var(--primary); }
+        .auth-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+        }
+        .auth-switch a {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        .auth-switch a:hover { text-decoration: underline; }
+
+        /* ==========================================================================
+           4. APPLICATION LAYOUT
+           ========================================================================== */
+        .app-layout {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            z-index: 40;
+        }
+        .sidebar-header {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+        }
+        .sidebar-header .icon-wrap {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar-nav {
+            flex: 1;
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.875rem 1rem;
+            border-radius: 0.5rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--bg-input);
+            color: var(--primary);
+        }
+        .nav-item.active {
+            background-color: var(--primary-glow);
+            border-right: 3px solid var(--primary);
+        }
+        .nav-item i { width: 20px; height: 20px; }
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        .user-info { flex: 1; overflow: hidden; }
+        .user-name { font-weight: 600; font-size: 0.875rem; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;}
+        .user-role { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* Main Content */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: 70px;
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 30;
+        }
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            width: 300px;
+            gap: 0.75rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .search-bar:hover { border-color: var(--primary); }
+        .search-bar span { font-size: 0.875rem; }
+        .search-shortcut {
+            margin-left: auto;
+            background-color: var(--bg-body);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            border: 1px solid var(--border);
+        }
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Main Content Area */
+        .content-area {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background: linear-gradient(180deg, var(--bg-body) 0%, var(--bg-sidebar) 100%);
+        }
+        .page-header {
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.4s ease-out;
+        }
+        .page-title { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main); }
+        .page-subtitle { color: var(--text-muted); font-size: 1rem; }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+
+        /* ==========================================================================
+           5. DASHBOARD STYLES
+           ========================================================================== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+        }
+        .stat-icon {
+            width: 60px; height: 60px;
+            border-radius: 1rem;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+        .stat-icon.blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+        .stat-icon.purple { background: rgba(168, 85, 247, 0.1); color: #a855f7; }
+        .stat-icon.green { background: rgba(34, 197, 94, 0.1); color: #22c55e; }
+        .stat-icon.orange { background: rgba(249, 115, 22, 0.1); color: #f97316; }
+        .stat-info h4 { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.25rem; font-weight: 500;}
+        .stat-info p { font-size: 1.75rem; font-weight: 700; color: var(--text-main); }
+
+        .charts-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .chart-container { position: relative; height: 300px; width: 100%; }
+
+        /* ==========================================================================
+           6. TOOLBOX GRID & CARDS
+           ========================================================================== */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .tool-card {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .tool-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0; transition: var(--transition);
+        }
+        .tool-card:hover::before { opacity: 1; }
+        .tool-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .tool-icon-wrapper {
+            width: 48px; height: 48px;
+            border-radius: 0.75rem;
+            background: var(--bg-input);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        .tool-card:hover .tool-icon-wrapper {
+            background: var(--primary); color: white; transform: scale(1.1) rotate(5deg);
+        }
+        .tool-fav-btn {
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        .tool-fav-btn:hover { background: var(--bg-input); color: var(--warning); }
+        .tool-fav-btn.active { color: var(--warning); }
+        .tool-fav-btn.active i { fill: var(--warning); }
+        .tool-card h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+        .tool-card p { font-size: 0.875rem; flex: 1; margin-bottom: 1.5rem; line-height: 1.6; }
+        .tool-card-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            border-top: 1px solid var(--border); padding-top: 1rem;
+            font-size: 0.875rem; font-weight: 500; color: var(--primary);
+        }
+        .tool-category-badge {
+            background: var(--bg-input); color: var(--text-muted);
+            padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 600;
+        }
+
+        /* Categories Filter */
+        .category-filters {
+            display: flex; gap: 0.75rem; margin-bottom: 2rem; overflow-x: auto; padding-bottom: 0.5rem;
+        }
+        .filter-btn {
+            padding: 0.5rem 1rem; border-radius: 2rem; background: var(--bg-card);
+            border: 1px solid var(--border); color: var(--text-muted);
+            font-weight: 500; font-size: 0.875rem; white-space: nowrap;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary); color: white; border-color: var(--primary);
+        }
+
+        /* ==========================================================================
+           7. TOOL WORKSPACE & SPECIFIC CUSTOM UIs
+           ========================================================================== */
+        .workspace-header {
+            display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;
+        }
+        .back-btn {
+            background: var(--bg-card); border: 1px solid var(--border);
+            width: 40px; height: 40px; border-radius: 0.5rem;
+            display: flex; align-items: center; justify-content: center; transition: var(--transition);
+        }
+        .back-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        
+        .tool-layout-split {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+        }
+        .tool-layout-single {
+            max-width: 800px; margin: 0 auto;
+        }
+        @media (max-width: 992px) {
+            .tool-layout-split { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 1rem;
+            padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;
+        }
+        .panel-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 0.5rem;
+        }
+        .panel-title { font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+        
+        /* Code Editors & Outputs */
+        .code-area {
+            background: #1e1e1e; color: #d4d4d4; font-family: var(--font-mono);
+            padding: 1rem; border-radius: 0.5rem; width: 100%; min-height: 300px;
+            border: 1px solid var(--border); resize: vertical; font-size: 0.875rem; line-height: 1.5;
+        }
+        pre.code-area { overflow: auto; white-space: pre-wrap; word-wrap: break-word; }
+
+        /* Tool: Password Generator */
+        .pwd-display {
+            background: var(--bg-input); font-family: var(--font-mono); font-size: 1.5rem;
+            text-align: center; padding: 1.5rem; border-radius: 0.5rem; letter-spacing: 2px;
+            border: 1px dashed var(--border); margin-bottom: 1.5rem; word-break: break-all;
+        }
+        .pwd-slider-wrap { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem;}
+        .pwd-slider-header { display: flex; justify-content: space-between; font-weight: 600;}
+        input[type=range] {
+            -webkit-appearance: none; width: 100%; background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%;
+            background: var(--primary); cursor: pointer; margin-top: -8px; box-shadow: 0 0 10px var(--primary-glow);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 6px; cursor: pointer; background: var(--bg-input); border-radius: 3px;
+        }
+        .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;}
+        .custom-checkbox {
+            display: flex; align-items: center; gap: 0.75rem; cursor: pointer; font-size: 0.875rem;
+        }
+        .custom-checkbox input { display: none; }
+        .checkmark {
+            width: 20px; height: 20px; background: var(--bg-input); border: 1px solid var(--border);
+            border-radius: 4px; display: flex; align-items: center; justify-content: center; transition: var(--transition);
+        }
+        .custom-checkbox input:checked ~ .checkmark { background: var(--primary); border-color: var(--primary); }
+        .custom-checkbox input:checked ~ .checkmark::after {
+            content: '\2714'; color: white; font-size: 12px;
+        }
+
+        /* Tool: Color Palette Generator */
+        .palette-grid { display: flex; height: 300px; border-radius: 1rem; overflow: hidden; margin-bottom: 1.5rem; box-shadow: var(--shadow-lg); }
+        .color-band {
+            flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+            padding: 1rem; transition: flex 0.3s ease; cursor: pointer; position: relative;
+        }
+        .color-band:hover { flex: 1.2; }
+        .color-band .hex-label {
+            background: rgba(0,0,0,0.5); color: white; padding: 0.5rem 1rem; border-radius: 2rem;
+            font-family: var(--font-mono); font-size: 0.875rem; backdrop-filter: blur(4px); font-weight: 600;
+        }
+        .color-band .copy-hint {
+            position: absolute; top: 50%; opacity: 0; color: white; font-weight: bold; font-size: 1.2rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5); transition: opacity 0.3s;
+        }
+        .color-band:hover .copy-hint { opacity: 1; }
+
+        /* Tool: Gradient Generator */
+        .gradient-preview {
+            width: 100%; height: 250px; border-radius: 1rem; margin-bottom: 1.5rem;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); transition: background 0.3s ease;
+        }
+        .gradient-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        input[type="color"] {
+            -webkit-appearance: none; border: none; width: 100%; height: 50px; border-radius: 0.5rem;
+            cursor: pointer; background: var(--bg-input); padding: 5px;
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        input[type="color"]::-webkit-color-swatch { border: none; border-radius: 0.25rem; }
+
+        /* Tool: Regex Tester */
+        .regex-highlighter {
+            position: relative; background: var(--bg-input); min-height: 150px; border-radius: 0.5rem;
+            border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.875rem;
+            padding: 1rem; white-space: pre-wrap; word-wrap: break-word; color: var(--text-muted);
+        }
+        .regex-highlighter mark { background: rgba(59, 130, 246, 0.4); color: var(--text-main); border-radius: 2px; padding: 0 2px;}
+        .regex-inputs { display: flex; gap: 1rem; margin-bottom: 1rem; }
+        .regex-inputs .slash { font-size: 1.5rem; color: var(--text-muted); display: flex; align-items: center; }
+
+        /* Tool: Markdown */
+        .markdown-body {
+            background: var(--bg-input); border: 1px solid var(--border); border-radius: 0.5rem;
+            padding: 1.5rem; min-height: 400px; color: var(--text-main); font-family: var(--font-sans); overflow-y: auto;
+        }
+        .markdown-body h1, .markdown-body h2 { border-bottom: 1px solid var(--border); padding-bottom: 0.3em; margin-bottom: 16px; }
+        .markdown-body p { margin-bottom: 16px; color: var(--text-main); }
+        .markdown-body pre { background: #1e1e1e; padding: 16px; border-radius: 6px; overflow: auto; }
+        .markdown-body code { font-family: var(--font-mono); background: rgba(110, 118, 129, 0.4); padding: 0.2em 0.4em; border-radius: 6px; }
+
+        /* Stats Row (Word Counter etc) */
+        .stats-row {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;
+        }
+        .stat-box {
+            background: var(--bg-input); padding: 1rem; border-radius: 0.5rem; text-align: center; border: 1px solid var(--border);
+        }
+        .stat-box .val { font-size: 1.5rem; font-weight: 700; color: var(--primary); display: block; }
+        .stat-box .lbl { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;}
+
+        /* ==========================================================================
+           8. COMMAND PALETTE (CTRL+K)
+           ========================================================================== */
+        .cmd-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999;
+            display: flex; align-items: flex-start; justify-content: center; padding-top: 10vh;
+            opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+        }
+        .cmd-overlay.active { opacity: 1; pointer-events: all; }
+        .cmd-palette {
+            width: 100%; max-width: 600px; background: var(--bg-card); border: 1px solid var(--glass-border);
+            border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); overflow: hidden;
+            transform: scale(0.95); transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .cmd-overlay.active .cmd-palette { transform: scale(1); }
+        .cmd-input-wrap {
+            display: flex; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); gap: 1rem;
+        }
+        .cmd-input-wrap i { color: var(--text-muted); }
+        .cmd-input-wrap input {
+            flex: 1; font-size: 1.125rem; color: var(--text-main); background: transparent; border: none; outline: none;
+        }
+        .cmd-results { max-height: 400px; overflow-y: auto; padding: 0.5rem; }
+        .cmd-item {
+            display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 0.5rem;
+            cursor: pointer; color: var(--text-muted); transition: background 0.1s;
+        }
+        .cmd-item.selected, .cmd-item:hover { background: var(--primary-glow); color: var(--text-main); }
+        .cmd-item-icon {
+            width: 32px; height: 32px; background: var(--bg-input); border-radius: 0.5rem;
+            display: flex; align-items: center; justify-content: center; color: var(--primary);
+        }
+        .cmd-item-details { flex: 1; }
+        .cmd-item-title { font-weight: 600; font-size: 0.875rem; color: var(--text-main); }
+        .cmd-item-category { font-size: 0.75rem; }
+        .cmd-empty { padding: 2rem; text-align: center; color: var(--text-muted); }
+
+        /* ==========================================================================
+           9. TOAST NOTIFICATIONS
+           ========================================================================== */
+        #toast-container {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 10000;
+            display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none;
+        }
+        .toast {
+            background: var(--bg-card); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+            padding: 1rem 1.5rem; border-radius: 0.5rem; display: flex; align-items: center; gap: 1rem;
+            transform: translateX(120%); transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: all;
+        }
+        .toast.show { transform: translateX(0); }
+        .toast.success i { color: var(--success); }
+        .toast.error i { color: var(--danger); }
+        .toast-content { font-size: 0.875rem; font-weight: 500; color: var(--text-main); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar { position: absolute; left: -280px; height: 100%; box-shadow: var(--shadow-lg); }
+            .sidebar.open { left: 0; }
+            .topbar { padding: 0 1rem; }
+            .search-bar { width: 200px; }
+            .content-area { padding: 1rem; }
+            .charts-section { grid-template-columns: 1fr; }
+        }
+
+        /* ===============================
+        TOOL FILTER ANIMATIONS
+        ================================ */
+
+        .tools-grid {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .tools-grid.fade-out {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .tools-grid.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tool card entrance animation */
+
+        .tool-card {
+            opacity: 0;
+            transform: translateY(15px) scale(0.98);
+            animation: toolAppear 0.35s ease forwards;
+        }
+
+        @keyframes toolAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* stagger animation delay */
+
+        .tool-card:nth-child(1){animation-delay:0.05s}
+        .tool-card:nth-child(2){animation-delay:0.1s}
+        .tool-card:nth-child(3){animation-delay:0.15s}
+        .tool-card:nth-child(4){animation-delay:0.2s}
+        .tool-card:nth-child(5){animation-delay:0.25s}
+        .tool-card:nth-child(6){animation-delay:0.3s}
+
+        /* filter button animation */
+
+        .filter-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .filter-btn.active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- App Container -->
+    <div id="app"></div>
+
+    <!-- Command Palette Modal -->
+    <div id="command-palette" class="cmd-overlay">
+        <div class="cmd-palette">
+            <div class="cmd-input-wrap">
+                <i data-lucide="search"></i>
+                <input type="text" id="cmd-input" placeholder="Search tools... (e.g., 'JSON', 'Color', 'Base64')" autocomplete="off">
+                <span class="search-shortcut">ESC</span>
+            </div>
+            <div id="cmd-results" class="cmd-results">
+                <!-- Results populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script>
+        /**
+         * DEVTOOLBOX PRO - Core Application Logic
+         * Architecture: Vanilla JS SPA with state management, modular rendering, and mock-backend.
+         */
+
+        /* ==========================================================================
+           1. STATE & DATA CONFIGURATION
+           ========================================================================== */
+        
+        const CATEGORIES = {
+            TEXT: 'Text Tools',
+            ENCODING: 'Encoding',
+            COLOR: 'Color Tools',
+            WEB: 'Web Tools',
+            GENERATORS: 'Generators',
+            FORMATTERS: 'Formatters'
+        };
+
+        const TOOLS_DEF = [
+            // Text Tools
+            { id: 'word-counter', name: 'Word Counter', desc: 'Count words, characters, sentences, and reading time.', icon: 'type', category: CATEGORIES.TEXT, render: renderWordCounter },
+            { id: 'case-converter', name: 'Case Converter', desc: 'Convert text to UPPERCASE, lowercase, camelCase, etc.', icon: 'case-sensitive', category: CATEGORIES.TEXT, render: renderCaseConverter },
+            { id: 'remove-spaces', name: 'Remove Extra Spaces', desc: 'Clean up text by removing extra spaces and line breaks.', icon: 'space', category: CATEGORIES.TEXT, render: renderRemoveSpaces },
+            { id: 'lorem-ipsum', name: 'Lorem Ipsum Gen', desc: 'Generate placeholder text paragraphs for UI design.', icon: 'align-left', category: CATEGORIES.TEXT, render: renderLoremIpsum },
+            
+            // Encoding Tools
+            { id: 'base64-encode', name: 'Base64 Encode', desc: 'Encode raw text into Base64 format.', icon: 'code', category: CATEGORIES.ENCODING, render: renderBase64Encode },
+            { id: 'base64-decode', name: 'Base64 Decode', desc: 'Decode Base64 string back to raw text.', icon: 'file-code-2', category: CATEGORIES.ENCODING, render: renderBase64Decode },
+            { id: 'url-encode', name: 'URL Encode', desc: 'Safely encode text for use in URLs.', icon: 'link', category: CATEGORIES.ENCODING, render: renderUrlEncode },
+            { id: 'url-decode', name: 'URL Decode', desc: 'Decode URL-encoded strings to standard text.', icon: 'link-2', category: CATEGORIES.ENCODING, render: renderUrlDecode },
+            { id: 'jwt-decoder', name: 'JWT Decoder', desc: 'Decode JSON Web Tokens and view header/payload.', icon: 'key', category: CATEGORIES.ENCODING, render: renderJwtDecoder },
+            
+            // Color Tools
+            { id: 'hex-rgb', name: 'HEX to RGB', desc: 'Convert HEX color codes to RGB format.', icon: 'palette', category: CATEGORIES.COLOR, render: renderHexToRgb },
+            { id: 'rgb-hex', name: 'RGB to HEX', desc: 'Convert RGB color values to HEX codes.', icon: 'paint-bucket', category: CATEGORIES.COLOR, render: renderRgbToHex },
+            { id: 'color-palette', name: 'Palette Generator', desc: 'Generate beautiful random color palettes.', icon: 'swatch-book', category: CATEGORIES.COLOR, render: renderColorPalette },
+            { id: 'gradient-gen', name: 'Gradient Generator', desc: 'Create custom CSS linear gradients.', icon: 'blend', category: CATEGORIES.COLOR, render: renderGradientGenerator },
+            { id: 'contrast-checker', name: 'Contrast Checker', desc: 'Check WCAG contrast ratio between two colors.', icon: 'contrast', category: CATEGORIES.COLOR, render: renderContrastChecker },
+            
+            // Web Tools
+            { id: 'json-formatter', name: 'JSON Formatter', desc: 'Prettify and format JSON data payloads.', icon: 'braces', category: CATEGORIES.WEB, render: renderJsonFormatter },
+            { id: 'regex-tester', name: 'Regex Tester', desc: 'Test regular expressions against target text live.', icon: 'regex', category: CATEGORIES.WEB, render: renderRegexTester },
+            { id: 'markdown-preview', name: 'Markdown Preview', desc: 'Write markdown and preview HTML output live.', icon: 'file-text', category: CATEGORIES.WEB, render: renderMarkdownPreview },
+            
+            // Generators
+            { id: 'uuid-gen', name: 'UUID Generator', desc: 'Generate bulk random UUIDs (v4).', icon: 'fingerprint', category: CATEGORIES.GENERATORS, render: renderUuidGenerator },
+            { id: 'password-gen', name: 'Password Generator', desc: 'Create strong, secure passwords with custom rules.', icon: 'shield-check', category: CATEGORIES.GENERATORS, render: renderPasswordGenerator },
+            { id: 'random-name', name: 'Random Name Gen', desc: 'Generate random fake names for testing.', icon: 'users', category: CATEGORIES.GENERATORS, render: renderRandomName },
+            
+            // Formatters
+            { id: 'js-beautify', name: 'JS Beautifier', desc: 'Format and indent messy JavaScript code.', icon: 'file-json', category: CATEGORIES.FORMATTERS, render: renderJsBeautifier },
+            { id: 'css-beautify', name: 'CSS Beautifier', desc: 'Format and indent unreadable CSS code.', icon: 'brush', category: CATEGORIES.FORMATTERS, render: renderCssBeautifier },
+            { id: 'html-beautify', name: 'HTML Beautifier', desc: 'Clean and format messy HTML markup.', icon: 'layout-template', category: CATEGORIES.FORMATTERS, render: renderHtmlBeautifier },
+        ];
+
+        const state = {
+            user: null,
+            theme: localStorage.getItem('theme') || 'dark',
+            favorites: JSON.parse(localStorage.getItem('devtoolbox_favorites') || '[]'),
+            currentRoute: 'dashboard',
+            currentTool: null,
+            usageStats: JSON.parse(localStorage.getItem('devtoolbox_stats') || '{}')
+        };
+
+        /* ==========================================================================
+           2. UTILITY FUNCTIONS
+           ========================================================================== */
+        
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icon = type === 'success' ? 'check-circle' : 'alert-circle';
+            toast.innerHTML = `
+                <i data-lucide="${icon}"></i>
+                <span class="toast-content">${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Copied to clipboard!');
+            }).catch(err => {
+                showToast('Failed to copy', 'error');
+            });
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            document.documentElement.className = state.theme;
+            localStorage.setItem('theme', state.theme);
+            if(window.myChart) updateChartTheme();
+            renderAppLayout(); // re-render to update toggle icon
+        }
+
+        function toggleFavorite(toolId, event) {
+            if(event) event.stopPropagation();
+            const idx = state.favorites.indexOf(toolId);
+            if (idx > -1) {
+                state.favorites.splice(idx, 1);
+                showToast('Removed from favorites');
+            } else {
+                state.favorites.push(toolId);
+                showToast('Added to favorites');
+            }
+            localStorage.setItem('devtoolbox_favorites', JSON.stringify(state.favorites));
+            
+            // Re-render current view if needed
+            if(state.currentRoute === 'toolbox') renderToolbox();
+            else if(state.currentRoute === 'favorites') renderFavorites();
+            else if(state.currentRoute === 'dashboard') renderDashboard();
+        }
+
+        function trackUsage(toolId) {
+            state.usageStats[toolId] = (state.usageStats[toolId] || 0) + 1;
+            localStorage.setItem('devtoolbox_stats', JSON.stringify(state.usageStats));
+        }
+
+        /* ==========================================================================
+           3. ROUTING & CORE RENDERING
+           ========================================================================== */
+
+        function navigateTo(route, toolId = null) {
+            state.currentRoute = route;
+            state.currentTool = toolId;
+            renderAppLayout();
+        }
+
+        function initApp() {
+            document.documentElement.className = state.theme;
+            const session = localStorage.getItem('devtoolbox_session');
+            if (session) {
+                state.user = JSON.parse(session);
+                navigateTo('dashboard');
+            } else {
+                renderLogin();
+            }
+            initCommandPalette();
+        }
+
+        const appEl = document.getElementById('app');
+
+        /* ==========================================================================
+           4. AUTHENTICATION VIEWS
+           ========================================================================== */
+
+        function renderLogin() {
+            appEl.innerHTML = `
+                <div class="auth-wrapper">
+                    <div class="glass-card auth-card animate-fade-in">
+                        <div class="auth-logo">
+                            <i data-lucide="boxes"></i> DEVTOOLBOX PRO
+                        </div>
+                        <h2 style="text-align: center; margin-bottom: 2rem;">Welcome Back</h2>
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" class="form-control" id="login-email" value="dev@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" class="form-control" id="login-password" value="password123" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full" style="margin-top: 1rem; padding: 1rem;">
+                                Sign In <i data-lucide="arrow-right"></i>
+                            </button>
+                        </form>
+                        <div class="auth-switch">
+                            Don't have an account? <a href="#" id="go-register">Create one</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const user = { name: email.split('@')[0], email, role: 'Pro Developer' };
+                localStorage.setItem('devtoolbox_session', JSON.stringify(user));
+                state.user = user;
+                showToast('Successfully logged in');
+                navigateTo('dashboard');
+            });
+
+            document.getElementById('go-register').addEventListener('click', (e) => {
+                e.preventDefault();
+                renderRegister();
+            });
+        }
+
+        function renderRegister() {
+            appEl.innerHTML = `
+                <div class="auth-wrapper">
+                    <div class="glass-card auth-card animate-fade-in">
+                        <div class="auth-logo">
+                            <i data-lucide="boxes"></i> DEVTOOLBOX PRO
+                        </div>
+                        <h2 style="text-align: center; margin-bottom: 2rem;">Create Account</h2>
+                        <form id="register-form">
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" class="form-control" id="reg-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full" style="margin-top: 1rem; padding: 1rem;">
+                                Sign Up <i data-lucide="user-plus"></i>
+                            </button>
+                        </form>
+                        <div class="auth-switch">
+                            Already have an account? <a href="#" id="go-login">Log in</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+
+            document.getElementById('register-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('reg-name').value;
+                const user = { name, email: 'user@example.com', role: 'Pro Developer' };
+                localStorage.setItem('devtoolbox_session', JSON.stringify(user));
+                state.user = user;
+                showToast('Account created successfully!');
+                navigateTo('dashboard');
+            });
+
+            document.getElementById('go-login').addEventListener('click', (e) => {
+                e.preventDefault();
+                renderLogin();
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem('devtoolbox_session');
+            state.user = null;
+            renderLogin();
+        }
+
+        /* ==========================================================================
+           5. MAIN APPLICATION LAYOUT
+           ========================================================================== */
+
+        function renderAppLayout() {
+            if(!state.user) return renderLogin();
+
+            const navItems = [
+                { id: 'dashboard', icon: 'layout-dashboard', label: 'Dashboard' },
+                { id: 'toolbox', icon: 'grid', label: 'Developer Tools' },
+                { id: 'favorites', icon: 'star', label: 'Favorites' },
+                { id: 'settings', icon: 'settings', label: 'Settings' }
+            ];
+
+            const sidebarHtml = navItems.map(item => `
+                <li class="nav-item ${state.currentRoute === item.id ? 'active' : ''}" onclick="navigateTo('${item.id}')">
+                    <i data-lucide="${item.icon}"></i> ${item.label}
+                </li>
+            `).join('');
+
+            appEl.innerHTML = `
+                <div class="app-layout">
+                    <!-- Sidebar -->
+                    <aside class="sidebar" id="sidebar">
+                        <div class="sidebar-header">
+                            <div class="icon-wrap"><i data-lucide="boxes"></i></div>
+                            DEVTOOLBOX
+                        </div>
+                        <ul class="sidebar-nav">
+                            ${sidebarHtml}
+                        </ul>
+                        <div class="sidebar-footer">
+                            <div class="user-profile">
+                                <div class="avatar">${state.user.name.charAt(0).toUpperCase()}</div>
+                                <div class="user-info">
+                                    <div class="user-name">${state.user.name}</div>
+                                    <div class="user-role">${state.user.role}</div>
+                                </div>
+                                <button class="btn-icon" onclick="logout()" title="Logout">
+                                    <i data-lucide="log-out"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Main Wrapper -->
+                    <main class="main-wrapper">
+                        <!-- Topbar -->
+                        <header class="topbar">
+                            <div class="flex items-center gap-4">
+                                <button class="btn-icon hidden" id="mobile-menu-btn" style="display: none;">
+                                    <i data-lucide="menu"></i>
+                                </button>
+                                <div class="search-bar" onclick="openCommandPalette()">
+                                    <i data-lucide="search"></i>
+                                    <span>Search tools...</span>
+                                    <div class="search-shortcut">Ctrl+K</div>
+                                </div>
+                            </div>
+                            <div class="topbar-actions">
+                                <button class="btn-icon" onclick="toggleTheme()" title="Toggle Theme">
+                                    <i data-lucide="${state.theme === 'dark' ? 'sun' : 'moon'}"></i>
+                                </button>
+                                <button class="btn-icon" title="Notifications">
+                                    <i data-lucide="bell"></i>
+                                </button>
+                            </div>
+                        </header>
+
+                        <!-- Dynamic Content Area -->
+                        <div class="content-area" id="main-content">
+                            <!-- Injected by router -->
+                        </div>
+                    </main>
+                </div>
+            `;
+
+            lucide.createIcons();
+            
+            // Route Content
+            const contentEl = document.getElementById('main-content');
+            if (state.currentRoute === 'dashboard') renderDashboard(contentEl);
+            else if (state.currentRoute === 'toolbox') renderToolbox(contentEl);
+            else if (state.currentRoute === 'favorites') renderFavorites(contentEl);
+            else if (state.currentRoute === 'settings') renderSettings(contentEl);
+            else if (state.currentRoute === 'workspace') renderToolWorkspace(contentEl, state.currentTool);
+        }
+
+        /* ==========================================================================
+           6. MAIN VIEWS (Dashboard, Toolbox, Favorites, Settings)
+           ========================================================================== */
+
+        function renderDashboard(container) {
+            const totalUsage = Object.values(state.usageStats).reduce((a,b)=>a+b, 0);
+            
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Welcome back, ${state.user.name}</h1>
+                    <p class="page-subtitle">Here's an overview of your workspace.</p>
+                </div>
+
+                <div class="dashboard-grid animate-fade-in">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon blue"><i data-lucide="wrench"></i></div>
+                        <div class="stat-info"><h4>Total Tools</h4><p>${TOOLS_DEF.length}</p></div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon purple"><i data-lucide="star"></i></div>
+                        <div class="stat-info"><h4>Favorites</h4><p>${state.favorites.length}</p></div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon green"><i data-lucide="activity"></i></div>
+                        <div class="stat-info"><h4>Total Usage</h4><p>${totalUsage}</p></div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon orange"><i data-lucide="zap"></i></div>
+                        <div class="stat-info"><h4>Pro Status</h4><p>Active</p></div>
+                    </div>
+                </div>
+
+                <div class="charts-section animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="glass-card">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Usage Activity (Last 7 Days)</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="usageChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Quick Access</h3>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:1rem; margin-top:1rem;">
+                            ${TOOLS_DEF.slice(0, 4).map(tool => `
+                                <div class="glass-card" style="padding:1rem; display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="navigateTo('workspace', '${tool.id}')">
+                                    <div style="display:flex; align-items:center; gap:1rem;">
+                                        <div class="tool-icon-wrapper" style="width:36px; height:36px;"><i data-lucide="${tool.icon}"></i></div>
+                                        <span style="font-weight:500;">${tool.name}</span>
+                                    </div>
+                                    <i data-lucide="chevron-right" style="color:var(--text-muted); width:16px;"></i>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            initChart();
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('usageChart').getContext('2d');
+            
+            // Create Gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+            gradient.addColorStop(0, 'rgba(99, 102, 241, 0.5)'); // primary
+            gradient.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
+
+            const isDark = state.theme === 'dark';
+            const gridColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
+            const textColor = isDark ? '#a1a1aa' : '#64748b';
+
+            window.myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Tool Executions',
+                        data: [12, 19, 15, 25, 22, 30, 28],
+                        borderColor: '#6366f1',
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#121214',
+                        pointBorderColor: '#6366f1',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: gridColor, drawBorder: false },
+                            ticks: { color: textColor }
+                        },
+                        x: {
+                            grid: { display: false, drawBorder: false },
+                            ticks: { color: textColor }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderToolbox(container, activeCategory = 'All') {
+
+            const categories = ['All', ...Object.values(CATEGORIES)];
+
+            const filterHtml = categories.map(cat => `
+                <button 
+                    class="filter-btn ${activeCategory === cat ? 'active' : ''}" 
+                    onclick="animateToolFilter('${cat}')">
+                    ${cat}
+                </button>
+            `).join('');
+
+            const filteredTools = activeCategory === 'All'
+                ? TOOLS_DEF
+                : TOOLS_DEF.filter(t => t.category === activeCategory);
+
+            const cardsHtml = filteredTools.map(tool => {
+                const isFav = state.favorites.includes(tool.id);
+
+                return `
+                <div class="glass-card tool-card" onclick="navigateTo('workspace', '${tool.id}')">
+
+                    <div class="tool-card-header">
+                        <div class="tool-icon-wrapper">
+                            <i data-lucide="${tool.icon}"></i>
+                        </div>
+
+                        <button class="tool-fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite('${tool.id}', event)">
+                            <i data-lucide="star"></i>
+                        </button>
+                    </div>
+
+                    <h3>${tool.name}</h3>
+                    <p>${tool.desc}</p>
+
+                    <div class="tool-card-footer">
+                        <span class="tool-category-badge">${tool.category}</span>
+                        <span>Open Tool →</span>
+                    </div>
+
+                </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Developer Toolbox</h1>
+                    <p class="page-subtitle">A collection of essential utilities for developers.</p>
+                </div>
+
+                <div class="category-filters">
+                    ${filterHtml}
+                </div>
+
+                <div class="tools-grid fade-in" id="tools-grid">
+                    ${cardsHtml}
+                </div>
+            `;
+
+            lucide.createIcons();
+        }
+
+        function animateToolFilter(category) {
+
+            const grid = document.getElementById('tools-grid');
+
+            if(!grid){
+                renderToolbox(document.getElementById('main-content'), category);
+                return;
+            }
+
+            grid.classList.remove('fade-in');
+            grid.classList.add('fade-out');
+
+            setTimeout(() => {
+                renderToolbox(document.getElementById('main-content'), category);
+            }, 220);
+        }
+
+        function renderFavorites(container) {
+            const favTools = TOOLS_DEF.filter(t => state.favorites.includes(t.id));
+            
+            let content = '';
+            if(favTools.length === 0) {
+                content = `
+                    <div style="text-align:center; padding: 4rem 2rem; color: var(--text-muted);">
+                        <i data-lucide="star" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <h3>No favorites yet</h3>
+                        <p style="margin-top: 0.5rem;">Star your most used tools to see them here.</p>
+                        <button class="btn btn-primary mt-4" onclick="navigateTo('toolbox')">Browse Tools</button>
+                    </div>
+                `;
+            } else {
+                content = `
+                    <div class="tools-grid">
+                        ${favTools.map(tool => `
+                            <div class="glass-card tool-card animate-fade-in" onclick="navigateTo('workspace', '${tool.id}')">
+                                <div class="tool-card-header">
+                                    <div class="tool-icon-wrapper"><i data-lucide="${tool.icon}"></i></div>
+                                    <button class="tool-fav-btn active" onclick="toggleFavorite('${tool.id}', event)">
+                                        <i data-lucide="star"></i>
+                                    </button>
+                                </div>
+                                <h3>${tool.name}</h3>
+                                <p>${tool.desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Favorites</h1>
+                    <p class="page-subtitle">Quick access to your starred tools.</p>
+                </div>
+                ${content}
+            `;
+            lucide.createIcons();
+        }
+
+        function renderSettings(container) {
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Manage your preferences and data.</p>
+                </div>
+                <div class="tool-layout-single">
+                    <div class="glass-card mb-4 animate-fade-in">
+                        <div class="panel-header"><h3 class="panel-title"><i data-lucide="user"></i> Account Profile</h3></div>
+                        <div style="display:flex; align-items:center; gap: 2rem; margin-top: 1rem;">
+                            <div class="avatar" style="width:80px; height:80px; font-size:2rem;">${state.user.name.charAt(0).toUpperCase()}</div>
+                            <div>
+                                <h3 style="font-size:1.5rem; margin-bottom:0.25rem;">${state.user.name}</h3>
+                                <p>${state.user.email} &bull; ${state.user.role}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card mb-4 animate-fade-in" style="animation-delay: 0.1s">
+                        <div class="panel-header"><h3 class="panel-title"><i data-lucide="monitor"></i> Preferences</h3></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 1rem;">
+                            <div>
+                                <h4>Appearance</h4>
+                                <p style="font-size:0.875rem;">Switch between Light and Dark mode.</p>
+                            </div>
+                            <button class="btn btn-secondary" onclick="toggleTheme()">Toggle Theme</button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card animate-fade-in" style="animation-delay: 0.2s; border-color: rgba(239,68,68,0.2);">
+                        <div class="panel-header"><h3 class="panel-title" style="color:var(--danger);"><i data-lucide="shield-alert"></i> Danger Zone</h3></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 1rem;">
+                            <div>
+                                <h4>Clear Local Data</h4>
+                                <p style="font-size:0.875rem;">Wipe favorites, stats, and session. Cannot be undone.</p>
+                            </div>
+                            <button class="btn" style="background:var(--danger); color:white;" onclick="clearAllData()">Clear Data</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function clearAllData() {
+            if(confirm('Are you sure you want to delete all local data?')) {
+                localStorage.clear();
+                window.location.reload();
+            }
+        }
+
+        /* ==========================================================================
+           7. TOOL WORKSPACE ROUTER
+           ========================================================================== */
+
+        function renderToolWorkspace(container, toolId) {
+            const tool = TOOLS_DEF.find(t => t.id === toolId);
+            if(!tool) return navigateTo('toolbox');
+
+            trackUsage(toolId);
+
+            container.innerHTML = `
+                <div class="workspace-header animate-fade-in">
+                    <button class="back-btn" onclick="navigateTo('toolbox')"><i data-lucide="arrow-left"></i></button>
+                    <div>
+                        <h1 class="page-title" style="margin:0; font-size:1.75rem; display:flex; align-items:center; gap:0.5rem;">
+                            <i data-lucide="${tool.icon}" style="color:var(--primary);"></i> ${tool.name}
+                        </h1>
+                        <p class="page-subtitle">${tool.desc}</p>
+                    </div>
+                </div>
+                <div id="tool-canvas" class="animate-fade-in" style="animation-delay: 0.1s;"></div>
+            `;
+            lucide.createIcons();
+            
+            const canvas = document.getElementById('tool-canvas');
+            tool.render(canvas); // Execute specific tool rendering
+        }
+
+
+        /* ==========================================================================
+           8. SPECIFIC TOOL IMPLEMENTATIONS (22+ CUSTOM UIs)
+           ========================================================================== */
+
+        // --- TEXT TOOLS ---
+        
+        function renderWordCounter(container) {
+            container.innerHTML = `
+                <div class="tool-layout-single panel">
+                    <div class="stats-row" id="wc-stats">
+                        <div class="stat-box"><span class="val">0</span><span class="lbl">Words</span></div>
+                        <div class="stat-box"><span class="val">0</span><span class="lbl">Characters</span></div>
+                        <div class="stat-box"><span class="val">0</span><span class="lbl">Sentences</span></div>
+                        <div class="stat-box"><span class="val">0</span><span class="lbl">Paragraphs</span></div>
+                        <div class="stat-box"><span class="val">0m</span><span class="lbl">Reading Time</span></div>
+                    </div>
+                    <textarea class="form-control" id="wc-input" placeholder="Type or paste text here to begin counting..." style="min-height:300px; font-family:var(--font-sans);"></textarea>
+                    <div class="flex gap-2" style="justify-content:flex-end; margin-top:1rem;">
+                        <button class="btn btn-secondary" onclick="document.getElementById('wc-input').value=''; document.getElementById('wc-input').dispatchEvent(new Event('input'))">Clear</button>
+                        <button class="btn btn-primary" onclick="copyToClipboard(document.getElementById('wc-input').value)">Copy Text</button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('wc-input').addEventListener('input', (e) => {
+                const text = e.target.value;
+                const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+                const chars = text.length;
+                const sentences = text.trim() ? text.split(/[.!?]+/).filter(Boolean).length : 0;
+                const paragraphs = text.trim() ? text.split(/\n+/).filter(Boolean).length : 0;
+                const readingTime = Math.ceil(words / 200);
+
+                const stats = container.querySelectorAll('.stat-box .val');
+                stats[0].innerText = words;
+                stats[1].innerText = chars;
+                stats[2].innerText = sentences;
+                stats[3].innerText = paragraphs;
+                stats[4].innerText = readingTime + 'm';
+            });
+        }
+
+        function renderCaseConverter(container) {
+            container.innerHTML = `
+                <div class="tool-layout-split">
+                    <div class="panel">
+                        <div class="panel-header"><h3 class="panel-title">Input</h3></div>
+                        <textarea class="code-area" id="case-input" placeholder="Enter text here..."></textarea>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header"><h3 class="panel-title">Output Options</h3></div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                            <button class="btn btn-secondary" id="btn-upper">UPPERCASE</button>
+                            <button class="btn btn-secondary" id="btn-lower">lowercase</button>
+                            <button class="btn btn-secondary" id="btn-title">Title Case</button>
+                            <button class="btn btn-secondary" id="btn-camel">camelCase</button>
+                            <button class="btn btn-secondary" id="btn-snake">snake_case</button>
+                            <button class="btn btn-secondary" id="btn-kebab">kebab-case</button>
+                        </div>
+                        <textarea class="code-area" id="case-output" readonly placeholder="Result..."></textarea>
+                        <button class="btn btn-primary mt-4 w-full" onclick="copyToClipboard(document.getElementById('case-output').value)">Copy Result</button>
+                    </div>
+                </div>
+            `;
+            
+            const input = document.getElementById('case-input');
+            const output = document.getElementById('case-output');
+            
+            document.getElementById('btn-upper').onclick = () => output.value = input.value.toUpperCase();
+            document.getElementById('btn-lower').onclick = () => output.value = input.value.toLowerCase();
+            document.getElementById('btn-title').onclick = () => output.value = input.value.replace(/\b\w/g, l => l.toUpperCase());
+            document.getElementById('btn-camel').onclick = () => output.value = input.value.replace(/(?:^\w|[A-Z]|\b\w)/g, (w, i) => i === 0 ? w.toLowerCase() : w.toUpperCase()).replace(/\s+/g, '');
+            document.getElementById('btn-snake').onclick = () => output.value = input.value.match(/[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g)?.map(x => x.toLowerCase()).join('_') || '';
+            document.getElementById('btn-kebab').onclick = () => output.value = input.value.match(/[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g)?.map(x => x.toLowerCase()).join('-') || '';
+        }
+
+        function renderRemoveSpaces(container) {
+            container.innerHTML = `
+                <div class="tool-layout-split">
+                    <div class="panel">
+                        <div class="panel-header"><h3 class="panel-title">Original Text</h3></div>
+                        <textarea class="code-area" id="space-input" placeholder="Paste text with excessive        spaces..."></textarea>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Cleaned Text</h3>
+                            <button class="btn btn-primary btn-sm" onclick="copyToClipboard(document.getElementById('space-output').value)">Copy</button>
+                        </div>
+                        <textarea class="code-area" id="space-output" readonly></textarea>
+                    </div>
+                </div>
+            `;
+            document.getElementById('space-input').addEventListener('input', (e) => {
+                // Removes extra spaces and empty lines
+                let cleaned = e.target.value.replace(/[ \t]+/g, ' ').replace(/^\s+|\s+$/gm, '').replace(/\n{3,}/g, '\n\n');
+                document.getElementById('space-output').value = cleaned;
+            });
+        }
+
+        function renderLoremIpsum(container) {
+            container.innerHTML = `
+                <div class="tool-layout-single panel">
+                    <div style="display:flex; gap:1rem; align-items:flex-end; margin-bottom:1.5rem;">
+                        <div class="form-group" style="margin-bottom:0; flex:1;">
+                            <label>Number of Paragraphs</label>
+                            <input type="number" id="lorem-count" class="form-control" value="3" min="1" max="50">
+                        </div>
+                        <button class="btn btn-primary" id="lorem-gen-btn">Generate</button>
+                    </div>
+                    <textarea class="code-area" id="lorem-output" readonly style="min-height:300px; font-family:var(--font-sans);"></textarea>
+                    <button class="btn btn-secondary w-full mt-4" onclick="copyToClipboard(document.getElementById('lorem-output').value)">Copy Text</button>
+                </div>
+            `;
+
+            const loremText = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+            
+            document.getElementById('lorem-gen-btn').addEventListener('click', () => {
+                const count = parseInt(document.getElementById('lorem-count').value) || 1;
+                let res = [];
+                for(let i=0; i<count; i++) {
+                    // Slight variation by slicing
+                    const start = Math.floor(Math.random() * 20);
+                    res.push(loremText.slice(start) + " " + loremText.slice(0, start).trim() + ".");
+                }
+                document.getElementById('lorem-output').value = res.join('\n\n');
+            });
+            document.getElementById('lorem-gen-btn').click();
+        }
+
+        // --- ENCODING TOOLS ---
+
+        function setupSimpleIO(container, processFn) {
+            container.innerHTML = `
+                <div class="tool-layout-split">
+                    <div class="panel">
+                        <div class="panel-header"><h3 class="panel-title">Input</h3></div>
+                        <textarea class="code-area" id="io-input"></textarea>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Output</h3>
+                            <button class="btn btn-primary" onclick="copyToClipboard(document.getElementById('io-output').value)">Copy</button>
+                        </div>
+                        <textarea class="code-area" id="io-output" readonly></textarea>
+                    </div>
+                </div>
+            `;
+            document.getElementById('io-input').addEventListener('input', (e) => {
+                try {
+                    document.getElementById('io-output').value = processFn(e.target.value);
+                } catch(err) {
+                    document.getElementById('io-output').value = "Error: Invalid Input";
+                }
+            });
+        }
+
+        function renderBase64Encode(c) { setupSimpleIO(c, btoa); }
+        function renderBase64Decode(c) { setupSimpleIO(c, atob); }
+        function renderUrlEncode(c) { setupSimpleIO(c, encodeURIComponent); }
+        function renderUrlDecode(c) { setupSimpleIO(c, decodeURIComponent); }
+
+        function renderJwtDecoder(container) {
+            container.innerHTML = `
+                <div class="tool-layout-single panel">
+                    <div class="form-group">
+                        <label>Paste JWT Token</label>
+                        <textarea class="form-control" id="jwt-input" style="min-height:100px; font-family:var(--font-mono);"></textarea>
+                    </div>
+                    <div class="tool-layout-split" style="gap:1rem; margin-top:1rem;">
+                        <div>
+                            <label style="font-weight:600; margin-bottom:0.5rem; display:block;">Header (Algorithm & Type)</label>
+                            <textarea class="code-area" id="jwt-header" readonly style="min-height:150px;"></textarea>
+                        </div>
+                        <div>
+                            <label style="font-weight:600; margin-bottom:0.5rem; display:block;">Payload (Data)</label>
+                            <textarea class="code-area" id="jwt-payload" readonly style="min-height:150px;"></textarea>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('jwt-input').addEventListener('input', (e) => {
+                const parts = e.target.value.split('.');
+                if(parts.length >= 2) {
+                    try {
+                        const header = JSON.parse(atob(parts[0]));
+                        const payload = JSON.parse(atob(parts[1]));
+                        document.getElementById('jwt-header').value = JSON.stringify(header, null, 2);
+                        document.getElementById('jwt-payload').value = JSON.stringify(payload, null, 2);
+                    } catch(err) {
+                        document.getElementById('jwt-header').value = "Invalid token format";
+                        document.getElementById('jwt-payload').value = "";
+                    }
+                } else {
+                    document.getElementById('jwt-header').value = "";
+                    document.getElementById('jwt-payload').value = "";
+                }
+            });
+        }
+
+
+        // --- COLOR TOOLS ---
+
+        function renderHexToRgb(container) {
+            container.innerHTML = `
+                <div class="tool-layout-single panel" style="text-align:center;">
+                    <h3 style="margin-bottom:1rem;">Enter HEX Color</h3>
+                    <input type="text" id="hex-in" class="form-control" placeholder="#FFFFFF" style="width:200px; margin:0 auto; font-size:1.5rem; text-align:center; font-family:var(--font-mono);">
+                    <div id="hex-preview" style="width:100%; height:150px; border-radius:1rem; margin: 2rem 0; border:1px solid var(--border); box-shadow:var(--shadow-md);"></div>
+                    <div class="pwd-display" id="rgb-out">rgb(255, 255, 255)</div>
+                </div>
+            `;
+            document.getElementById('hex-in').addEventListener('input', (e) => {
+                let hex = e.target.value.replace('#', '');
+                if(hex.length === 3) hex = hex.split('').map(c => c+c).join('');
+                if(hex.length === 6) {
+                    const r = parseInt(hex.substring(0,2), 16);
+                    const g = parseInt(hex.substring(2,4), 16);
+                    const b = parseInt(hex.substring(4,6), 16);
+                    if(!isNaN(r)&&!isNaN(g)&&!isNaN(b)) {
+                        const out = `rgb(${r}, ${g}, ${b})`;
+                        document.getElementById('rgb-out').innerText = out;
+                        document.getElementById('hex-preview').style.backgroundColor = out;
+                    }
+                }
+            });
+        }
+
+        function renderRgbToHex(container) {
+             container.innerHTML = `
+                <div class="tool-layout-single panel" style="text-align:center;">
+                    <h3 style="margin-bottom:1rem;">Enter RGB Values</h3>
+                    <div style="display:flex; justify-content:center; gap:1rem; margin-bottom:2rem;">
+                        <input type="number" id="r-in" class="form-control" placeholder="R (0-255)" min="0" max="255" style="width:100px;">
+                        <input type="number" id="g-in" class="form-control" placeholder="G (0-255)" min="0" max="255" style="width:100px;">
+                        <input type="number" id="b-in" class="form-control" placeholder="B (0-255)" min="0" max="255" style="width:100px;">
+                    </div>
+                    <div id="rgb-preview" style="width:100%; height:150px; border-radius:1rem; margin: 0 0 2rem 0; border:1px solid var(--border); box-shadow:var(--shadow-md);"></div>
+                    <div class="pwd-display" id="hex-out">#000000</div>
+                </div>
+            `;
+            const update = () => {
+                let r = parseInt(document.getElementById('r-in').value) || 0;
+                let g = parseInt(document.getElementById('g-in').value) || 0;
+                let b = parseInt(document.getElementById('b-in').value) || 0;
+                const toHex = c => { let hex = c.toString(16); return hex.length == 1 ? "0" + hex : hex; };
+                const hexStr = "#" + toHex(r) + toHex(g) + toHex(b);
+                document.getElementById('hex-out').innerText = hexStr.toUpperCase();
+                document.getElementById('rgb-preview').style.backgroundColor = hexStr;
+            };
+            ['r-in', 'g-in', 'b-in'].forEach(id => document.getElementById(id).addEventListener('input', update));
+        }
+
+        function renderColorPalette(container) {
+            container.innerHTML = `
+                <div class="tool-layout-single panel">
+                    <div class="panel-header" style="justify-content:center; border:none;">
+                        <p class="text-muted">Press <strong>Spacebar</strong> to generate a new palette.</p>
+                    </div>
+                    <div class="palette-grid" id="palette-grid">
+                        <!-- Bars injected via JS -->
+                    </div>
+                    <div class="flex justify-center mt-4">
+                        <button class="btn btn-primary" id="gen-palette-btn"><i data-lucide="refresh-cw"></i> Generate Palette</button>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            
+            const generateHex = () => '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0').toUpperCase();
+            const grid = document.getElementById('palette-grid');
+            
+            const generatePalette = () => {
+                grid.innerHTML = '';
+                for(let i=0; i<5; i++) {
+                    const hex = generateHex();
+                    const band = document.createElement('div');
+                    band.className = 'color-band animate-fade-in';
+                    band.style.backgroundColor = hex;
+                    band.style.animationDelay = `${i * 0.1}s`;
+                    band.innerHTML = `
+                        <div class="copy-hint">Copy</div>
+                        <div class="hex-label">${hex}</div>
+                    `;
+                    band.onclick = () => copyToClipboard(hex);
+                    grid.appendChild(band);
+                }
+            };
+            
+            document.getElementById('gen-palette-btn').onclick = generatePalette;
+            generatePalette();
+
+            // Setup spacebar listener just for this view
+            const spaceHandler = (e) => {
+                if(e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                    generatePalette();
+                }
+            };
+            document.addEventListener('keydown', spaceHandler);
+            
+            // Clean up listener when navigating away
+            const oldNav = window.navigateTo;
+            window.navigateTo = function(r, t) {
+                document.removeEventListener('keydown', spaceHandler);
+                window.navigateTo = oldNav;
+                oldNav(r, t);
+            }
+        }
+
+        function renderGradientGenerator(container) {
+            container.innerHTML = `
+                <div class="tool-layout-split">
+                    <div class="panel">
+                        <div class="gradient-preview" id="grad-preview"></div>
+                        <div class="gradient-controls">
+                            <div>
+                                <label style="display:block; margin-bottom:0.5rem;">Color 1</label>
+                                <input type="color" id="grad-c1" value="#6366f1">
+                            </div>
+                            <div>
+                                <label style="display:block; margin-bottom:0.5rem;">Color 2</label>
+                                <input type="color" id="grad-c2" value="#a855f7">
+                            </div>
+                            <div>
+                                <label style="display:block; margin-bottom:0.5rem;">Direction</label>
+                                <select id="grad-dir" class="form-control" style="height:50px;">
+                                    <option value="to right">Right</option>
+                                    <option value="to bottom right">Bottom Right</option>
+                                    <option value="to bottom">Bottom</option>
+                                    <option value="to bottom left">Bottom Left</option>
+                                    <option value="to left">Left</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header"><h3 class="panel-title">CSS Output</h3></div>
+                        <textarea class="code-area" id="grad-output" readonly style="min-height:150px; flex:none; margin-bottom:1rem;"></textarea>
+                        <button class="btn btn-primary w-full" onclick="copyToClipboard(document.getElementById('grad-output').value)">Copy CSS</button>
+                    </div>
+                </div>
+            `;
+            
+            const updateGradient = () => {
+                const c1 = document.getElementById('grad-c1').value;
+                const c2 = document.getElementById('grad-c2').value;
+                const dir = document.getElementById('grad-dir').value;
+                const css = `background: linear-gradient(${dir}, ${c1}, ${c2});`;
+                document.getElementById('grad-preview').style.background = `linear-gradient(${dir}, ${c1}, ${c2})`;
+                document.getElementById('grad-output').value = css;
+            };
+
+            ['grad-c1', 'grad-c2', 'grad-dir'].forEach(id => document.getElementById(id).addEventListener('input', updateGradient));
+            updateGradient();
+        }
+
+        function renderContrastChecker(container) {
+            container.innerHTML = `
+                <div class="tool-layout-single panel">
+                    <div class="tool-layout-split" style="margin-bottom:2rem;">
+                        <div>
+                            <label>Foreground Color (Text)</label>
+                            <input type="color" id="contrast-fg" value="#ffffff" style="width:100%; height:50px; cursor:pointer;">
+                        </div>
+                        <div>
+                            <label>Background Color</label>
+                            <input type="color" id="contrast-bg" value="#3b82f6" style="width:100%; height:50px; cursor:pointer;">
+                        </div>
+                    </div>
+                    <div id="contrast-demo" style="padding:3rem; text-align:center; border-radius:1rem; border:1px solid var(--border); font-size:2rem; font-weight:700;">
+                        The quick brown fox jumps over the lazy dog.
+                    </div>
+                    <div class="stats-row" style="margin-top:2rem;">
+                        <div class="stat-box"><span class="val" id="ratio-val">--</span><span class="lbl">Contrast Ratio</span></div>
+                        <div class="stat-box" id="wcag-aa"><span class="val">--</span><span class="lbl">WCAG AA</span></div>
+                        <div class="stat-box" id="wcag-aaa"><span class="val">--</span><span class="lbl">WCAG AAA</span></div>
+                    </div>
+                </div>
+            `;
+
+            const getLuminance = (r, g, b) => {
+                const a = [r, g, b].map(v => {
+                    v /= 255;
+                    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+                });
+                return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+            };
+
+            const hexToRgb = hex => {
+                let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                return result ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) } : null;
+            };
+
+            const updateContrast = () => {
+                const fgHex = document.getElementById('contrast-fg').value;
+                const bgHex = document.getElementById('contrast-bg').value;
+                
+                document.getElementById('contrast-demo').style.color = fgHex;
+                document.getElementById('contrast-demo').style.backgroundColor = bgHex;
+
+                const fg = hexToRgb(fgHex);
+                const bg = hexToRgb(bgHex);
+                
+                const l1 = getLuminance(fg.r, fg.g, fg.b);
+                const l2 = getLuminance(bg.r, bg.g, bg.b);
+                const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+                
+                document.getElementById('ratio-val').innerText = ratio.toFixed(2) + ':1';
+                
+                const aaEl = document.getElementById('wcag-aa');
+                const aaaEl = document.getElementById('wcag-aaa');
+                
+                if(ratio >= 4.5) { aaEl.innerHTML = `<span class="val" style="color:var(--success)">Pass</span><span class="lbl">WCAG AA</span>`; } 
+                else { aaEl.innerHTML = `<span class="val" style="color:var(--danger)">Fail</span><span class="lbl">WCAG AA</span>`; }
+                
+                if(ratio >= 7) { aaaEl.innerHTML = `<span class="val" style="color:var(--success)">Pass</span><span class="lbl">WCAG AAA</span>`; } 
+                else { aaaEl.innerHTML = `<span class="val" style="color:var(--danger)">Fail</span><span class="lbl">WCAG AAA</span>`; }
+            };
+
+            ['contrast-fg', 'contrast-bg'].forEach(id => document.getElementById(id).addEventListener('input', updateContrast));
+            updateContrast();
+        }
+
+        // --- WEB TOOLS ---
+
+        function renderJsonFormatter(container) {
+            container.innerHTML = `
+                <div class="tool-layout-split">
+                    <div class="panel">
+                        <div class="panel-header"><h3 class="panel-title">Raw JSON</h3></div>
+                        <textarea class="code-area" id="json-input" placeholder='{"key": "value"}'></textarea>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Formatted JSON</h3>
+                            <button class="btn btn-primary btn-sm" onclick="copyToClipboard(document.getElementById('json-output').value)">Copy</button>
+                        </div>
+                        <textarea class="code-area" id="json-output" readonly></textarea>
+                    </div>
+                </div>
+            `;
+            document.getElementById('json-input').addEventListener('input', (e) => {
+                const val = e.target.value.trim();
+                const out = document.getElementById('json-output');
+                if(!val) return out.value = '';
+                try {
+                    out.value = JSON.stringify(JSON.parse(val), null, 4);
+                    out.style.borderColor = 'var(--border)';
+                } catch(err) {
+                    out.value = err.toString();
+                    out.style.borderColor = 'var(--danger)';
+                }
+            });
+        }
+
+        function renderRegexTester(container) {
+            container.innerHTML = `
+                <div class="tool-layout-single panel">
+                    <div class="regex-inputs">
+                        <span class="slash">/</span>
+                        <input type="text" id="regex-pattern" class="form-control" placeholder="Expression (e.g. \\d+)" style="flex:1; font-family:var(--font-mono); font-size:1.25rem;">
+                        <span class="slash">/</span>
+                        <input type="text" id="regex-flags" class="form-control" placeholder="gmi" value="g" style="width:80px; font-family:var(--font-mono); font-size:1.25rem;">
+                    </div>
+                    
+                    <div class="tool-layout-split" style="gap:1rem;">
+                        <div>
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Test String</label>
+                            <textarea class="code-area" id="regex-text" style="min-height:200px;">123 apple 456 banana 789</textarea>
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Match Results</label>
+                            <div class="regex-highlighter" id="regex-results"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const runRegex = () => {
+                const pattern = document.getElementById('regex-pattern').value;
+                const flags = document.getElementById('regex-flags').value;
+                const text = document.getElementById('regex-text').value;
+                const results = document.getElementById('regex-results');
+                
+                if(!pattern) { results.innerHTML = text; return; }
+                
+                try {
+                    const re = new RegExp(pattern, flags);
+                    // Prevent infinite loops with zero-length matches
+                    if (re.test('')) { results.innerHTML = "Error: Regex matches empty string."; return; }
+                    
+                    const highlighted = text.replace(re, match => `<mark>${match}</mark>`);
+                    results.innerHTML = highlighted;
+                } catch(err) {
+                    results.innerHTML = `<span style="color:var(--danger)">Invalid Regex: ${err.message}</span>`;
+                }
+            };
+
+            ['regex-pattern', 'regex-flags', 'regex-text'].forEach(id => {
+                document.getElementById(id).addEventListener('input', runRegex);
+            });
+            runRegex();
+        }
+
+        function renderMarkdownPreview(container) {
+            container.innerHTML = `
+                <div class="tool-layout-split">
+                    <div class="panel">
+                        <div class="panel-header"><h3 class="panel-title"><i data-lucide="edit"></i> Editor</h3></div>
+                        <textarea class="code-area" id="md-input" style="min-height:500px;"># Hello World
+
+This is a live **Markdown** previewer.
+
+- Supports standard syntax
+- Fast rendering via Marked.js
+- Developer friendly
+
+\`\`\`javascript
+const greet = () => console.log("Hello!");
+\`\`\`
+</textarea>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header"><h3 class="panel-title"><i data-lucide="eye"></i> Preview</h3></div>
+                        <div class="markdown-body" id="md-output" style="min-height:500px;"></div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+
+            const updateMd = () => {
+                const val = document.getElementById('md-input').value;
+                document.getElementById('md-output').innerHTML = marked.parse(val);
+            };
+            document.getElementById('md-input').addEventListener('input', updateMd);
+            updateMd();
+        }
+
+
+        // --- GENERATORS ---
+
+        function renderUuidGenerator(container) {
+            container.innerHTML = `
+                <div class="tool-layout-single panel">
+                    <div style="display:flex; gap:1rem; align-items:flex-end; margin-bottom:1.5rem;">
+                        <div class="form-group" style="margin-bottom:0; flex:1;">
+                            <label>Quantity</label>
+                            <input type="number" id="uuid-count" class="form-control" value="5" min="1" max="100">
+                        </div>
+                        <button class="btn btn-primary" id="uuid-gen-btn">Generate UUIDs (v4)</button>
+                    </div>
+                    <textarea class="code-area" id="uuid-output" readonly style="min-height:300px; font-size:1rem; letter-spacing:1px;"></textarea>
+                    <button class="btn btn-secondary w-full mt-4" onclick="copyToClipboard(document.getElementById('uuid-output').value)">Copy All</button>
+                </div>
+            `;
+            
+            document.getElementById('uuid-gen-btn').addEventListener('click', () => {
+                const count = parseInt(document.getElementById('uuid-count').value) || 1;
+                let res = [];
+                for(let i=0; i<count; i++) {
+                    // Simple UUID v4 generator
+                    res.push('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                        var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                        return v.toString(16);
+                    }));
+                }
+                document.getElementById('uuid-output').value = res.join('\n');
+            });
+            document.getElementById('uuid-gen-btn').click();
+        }
+
+        function renderPasswordGenerator(container) {
+            container.innerHTML = `
+                <div class="tool-layout-single panel" style="max-width:600px;">
+                    <div class="pwd-display" id="pwd-out">Select options to generate...</div>
+                    <div class="flex gap-2 mb-4">
+                        <button class="btn btn-primary w-full" id="pwd-gen-btn" style="padding:1rem;"><i data-lucide="refresh-cw"></i> Generate</button>
+                        <button class="btn btn-secondary" onclick="copyToClipboard(document.getElementById('pwd-out').innerText)"><i data-lucide="copy"></i> Copy</button>
+                    </div>
+                    
+                    <div class="pwd-slider-wrap">
+                        <div class="pwd-slider-header">
+                            <span>Password Length</span>
+                            <span id="pwd-len-val">16</span>
+                        </div>
+                        <input type="range" id="pwd-len" min="8" max="64" value="16">
+                    </div>
+
+                    <div class="checkbox-grid">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="pwd-up" checked>
+                            <div class="checkmark"></div>
+                            Uppercase (A-Z)
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="pwd-low" checked>
+                            <div class="checkmark"></div>
+                            Lowercase (a-z)
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="pwd-num" checked>
+                            <div class="checkmark"></div>
+                            Numbers (0-9)
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="pwd-sym" checked>
+                            <div class="checkmark"></div>
+                            Symbols (!@#$%)
+                        </label>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+
+            const slider = document.getElementById('pwd-len');
+            const valDisplay = document.getElementById('pwd-len-val');
+            slider.oninput = () => valDisplay.innerText = slider.value;
+
+            const generate = () => {
+                const len = slider.value;
+                const up = document.getElementById('pwd-up').checked;
+                const low = document.getElementById('pwd-low').checked;
+                const num = document.getElementById('pwd-num').checked;
+                const sym = document.getElementById('pwd-sym').checked;
+
+                const charSets = {
+                    up: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+                    low: 'abcdefghijklmnopqrstuvwxyz',
+                    num: '0123456789',
+                    sym: '!@#$%^&*()_+~`|}{[]:;?><,./-='
+                };
+
+                let allowed = '';
+                if(up) allowed += charSets.up;
+                if(low) allowed += charSets.low;
+                if(num) allowed += charSets.num;
+                if(sym) allowed += charSets.sym;
+
+                if(!allowed) {
+                    document.getElementById('pwd-out').innerText = 'Select at least one option!';
+                    return;
+                }
+
+                let pwd = '';
+                for(let i=0; i<len; i++) {
+                    pwd += allowed[Math.floor(Math.random() * allowed.length)];
+                }
+                document.getElementById('pwd-out').innerText = pwd;
+            };
+
+            document.getElementById('pwd-gen-btn').onclick = generate;
+            generate();
+        }
+
+        function renderRandomName(container) {
+            container.innerHTML = `
+                <div class="tool-layout-single panel" style="text-align:center;">
+                    <div style="font-size:3rem; font-weight:700; margin:2rem 0; color:var(--primary);" id="name-out">John Doe</div>
+                    <button class="btn btn-primary" id="name-gen-btn" style="padding:1rem 2rem; font-size:1.1rem;">Generate Name</button>
+                </div>
+            `;
+            const firstNames = ["James", "Mary", "John", "Patricia", "Robert", "Jennifer", "Michael", "Linda", "William", "Elizabeth", "David", "Barbara", "Richard", "Susan", "Joseph", "Jessica", "Thomas", "Sarah", "Charles", "Karen", "Alex", "Jordan", "Taylor"];
+            const lastNames = ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson", "Thomas", "Taylor", "Moore", "Jackson", "Martin"];
+            
+            const generate = () => {
+                const fn = firstNames[Math.floor(Math.random()*firstNames.length)];
+                const ln = lastNames[Math.floor(Math.random()*lastNames.length)];
+                document.getElementById('name-out').innerText = `${fn} ${ln}`;
+            };
+            document.getElementById('name-gen-btn').onclick = generate;
+            generate();
+        }
+
+        // --- FORMATTERS ---
+
+        function setupBeautifier(container, configTitle, processFn, placeholder) {
+            container.innerHTML = `
+                <div class="tool-layout-split">
+                    <div class="panel">
+                        <div class="panel-header"><h3 class="panel-title">Messy Code</h3></div>
+                        <textarea class="code-area" id="beautify-in" placeholder="${placeholder}"></textarea>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Beautified Code</h3>
+                            <div class="flex gap-2">
+                                <button class="btn btn-secondary btn-sm" id="format-btn"><i data-lucide="wand-2"></i> Format</button>
+                                <button class="btn btn-primary btn-sm" onclick="copyToClipboard(document.getElementById('beautify-out').value)">Copy</button>
+                            </div>
+                        </div>
+                        <textarea class="code-area" id="beautify-out" readonly></textarea>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            document.getElementById('format-btn').onclick = () => {
+                const code = document.getElementById('beautify-in').value;
+                document.getElementById('beautify-out').value = processFn(code, { indent_size: 4, space_in_empty_paren: true });
+            };
+        }
+
+        function renderJsBeautifier(c) { setupBeautifier(c, 'JS', window.js_beautify, 'function test(){console.log("hello");}'); }
+        function renderCssBeautifier(c) { setupBeautifier(c, 'CSS', window.css_beautify, 'body{margin:0;padding:0;background:#fff;}'); }
+        function renderHtmlBeautifier(c) { setupBeautifier(c, 'HTML', window.html_beautify, '<div><ul><li>Item</li></ul></div>'); }
+
+
+        /* ==========================================================================
+           9. COMMAND PALETTE LOGIC
+           ========================================================================== */
+
+        let cmdSelectedIndex = 0;
+
+        function initCommandPalette() {
+            const overlay = document.getElementById('command-palette');
+            const input = document.getElementById('cmd-input');
+            const results = document.getElementById('cmd-results');
+
+            // Keyboard shortcut Ctrl+K
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    openCommandPalette();
+                }
+                if (e.key === 'Escape' && overlay.classList.contains('active')) {
+                    closeCommandPalette();
+                }
+                
+                // Navigation inside palette
+                if (overlay.classList.contains('active')) {
+                    const items = document.querySelectorAll('.cmd-item');
+                    if(e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        cmdSelectedIndex = (cmdSelectedIndex + 1) % items.length;
+                        updateCmdSelection(items);
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        cmdSelectedIndex = (cmdSelectedIndex - 1 + items.length) % items.length;
+                        updateCmdSelection(items);
+                    } else if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if(items[cmdSelectedIndex]) items[cmdSelectedIndex].click();
+                    }
+                }
+            });
+
+            overlay.addEventListener('click', (e) => {
+                if(e.target === overlay) closeCommandPalette();
+            });
+
+            input.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                renderCmdResults(query);
+            });
+        }
+
+        function openCommandPalette() {
+            const overlay = document.getElementById('command-palette');
+            const input = document.getElementById('cmd-input');
+            overlay.classList.add('active');
+            input.value = '';
+            input.focus();
+            renderCmdResults('');
+        }
+
+        function closeCommandPalette() {
+            document.getElementById('command-palette').classList.remove('active');
+            document.getElementById('cmd-input').blur();
+        }
+
+        function renderCmdResults(query) {
+            const resultsEl = document.getElementById('cmd-results');
+            const filtered = TOOLS_DEF.filter(t => 
+                t.name.toLowerCase().includes(query) || 
+                t.desc.toLowerCase().includes(query) ||
+                t.category.toLowerCase().includes(query)
+            );
+
+            if(filtered.length === 0) {
+                resultsEl.innerHTML = `<div class="cmd-empty">No tools found matching "${query}"</div>`;
+                return;
+            }
+
+            resultsEl.innerHTML = filtered.map((tool, index) => `
+                <div class="cmd-item" data-index="${index}" onclick="closeCommandPalette(); navigateTo('workspace', '${tool.id}')">
+                    <div class="cmd-item-icon"><i data-lucide="${tool.icon}"></i></div>
+                    <div class="cmd-item-details">
+                        <div class="cmd-item-title">${tool.name}</div>
+                        <div class="cmd-item-category">${tool.category}</div>
+                    </div>
+                    <i data-lucide="corner-down-left" style="width:16px; color:var(--text-muted); opacity:0.5;"></i>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+            cmdSelectedIndex = 0;
+            updateCmdSelection(document.querySelectorAll('.cmd-item'));
+        }
+
+        function updateCmdSelection(items) {
+            if(!items.length) return;
+            items.forEach(el => el.classList.remove('selected'));
+            items[cmdSelectedIndex].classList.add('selected');
+            items[cmdSelectedIndex].scrollIntoView({ block: 'nearest' });
+        }
+
+
+        /* ==========================================================================
+           10. BOOTSTRAP
+           ========================================================================== */
+        
+        window.addEventListener('DOMContentLoaded', initApp);
+
+    </script>
+</body>
+</html>
